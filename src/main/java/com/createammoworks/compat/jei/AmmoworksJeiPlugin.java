@@ -54,15 +54,7 @@ public class AmmoworksJeiPlugin implements IModPlugin {
 
     @Override
     public void registerRecipeCatalysts(mezz.jei.api.registration.IRecipeCatalystRegistration registration) {
-        if (ModList.get().isLoaded("emi")) {
-            return;
-        }
-        for (String machine : new String[]{"mechanical_saw", "mechanical_press", "spout", "deployer", "mechanical_mixer"}) {
-            ItemStack stack = AmmoProductionOverviewData.optionalItem("create", machine);
-            if (!stack.isEmpty()) {
-                registration.addRecipeCatalyst(stack, AMMO_OVERVIEW_TYPE);
-            }
-        }
+        // No bottom machine catalyst icons
     }
 
     private static final class AmmoOverviewJeiCategory implements IRecipeCategory<AmmoProductionOverviewData> {
@@ -89,7 +81,7 @@ public class AmmoworksJeiPlugin implements IModPlugin {
 
         @Override
         public int getHeight() {
-            return 86;
+            return 96;
         }
 
         @Override
@@ -100,32 +92,32 @@ public class AmmoworksJeiPlugin implements IModPlugin {
         @Override
         public void setRecipe(IRecipeLayoutBuilder builder, AmmoProductionOverviewData data, IFocusGroup focuses) {
             // Row 1: Casing
-            builder.addSlot(RecipeIngredientRole.INPUT, 45, 17).setStandardSlotBackground()
+            builder.addSlot(RecipeIngredientRole.INPUT, 43, 17).setStandardSlotBackground()
                     .addIngredients(AmmoProductionOverviewData.TAG_BRASS_PLATES);
-            builder.addSlot(RecipeIngredientRole.INPUT, 75, 17).setStandardSlotBackground()
+            builder.addSlot(RecipeIngredientRole.INPUT, 71, 17).setStandardSlotBackground()
                     .addItemStack(new ItemStack(ModItems.BRASS_BLANK.get()));
             if (data.annealed()) {
-                builder.addSlot(RecipeIngredientRole.INPUT, 105, 17).setStandardSlotBackground()
+                builder.addSlot(RecipeIngredientRole.INPUT, 99, 17).setStandardSlotBackground()
                         .addItemStack(new ItemStack(ModItems.ANNEALED_BRASS_BLANK.get()));
-                builder.addSlot(RecipeIngredientRole.INPUT, 135, 17).setStandardSlotBackground()
+                builder.addSlot(RecipeIngredientRole.INPUT, 127, 17).setStandardSlotBackground()
                         .addItemStack(new ItemStack(data.casing().get()));
             } else {
-                builder.addSlot(RecipeIngredientRole.INPUT, 105, 17).setStandardSlotBackground()
+                builder.addSlot(RecipeIngredientRole.INPUT, 99, 17).setStandardSlotBackground()
                         .addItemStack(new ItemStack(data.casing().get()));
             }
 
             // Row 2: Bullet
-            int bx = 45;
+            int bx = 43;
             for (Ingredient sub : data.bulletSubIngredients()) {
                 builder.addSlot(RecipeIngredientRole.INPUT, bx, 39).setStandardSlotBackground()
                         .addIngredients(sub);
                 bx += 20;
             }
-            builder.addSlot(RecipeIngredientRole.INPUT, bx + 12, 39).setStandardSlotBackground()
+            builder.addSlot(RecipeIngredientRole.INPUT, bx + 10, 39).setStandardSlotBackground()
                     .addItemStack(new ItemStack(data.bullet().get()));
 
             // Row 3: Propellant
-            int px = 45;
+            int px = 43;
             builder.addSlot(RecipeIngredientRole.INPUT, px, 61).setStandardSlotBackground()
                     .addIngredients(AmmoProductionOverviewData.TAG_GUNPOWDERS);
             px += 20;
@@ -139,13 +131,13 @@ public class AmmoworksJeiPlugin implements IModPlugin {
                         .addItemStack(new ItemStack(Items.BLAZE_POWDER));
                 px += 20;
             }
-            builder.addSlot(RecipeIngredientRole.INPUT, px + 12, 61).setStandardSlotBackground()
+            builder.addSlot(RecipeIngredientRole.INPUT, px + 10, 61).setStandardSlotBackground()
                     .addFluidStack(data.propellant().get(), data.propellantMb())
                     .setFluidRenderer(Math.max(data.propellantMb(), 30), false, 16, 16);
 
             ItemStack ammoStack = data.createAmmoStack();
             if (!ammoStack.isEmpty()) {
-                builder.addSlot(RecipeIngredientRole.OUTPUT, 148, 56).setOutputSlotBackground()
+                builder.addSlot(RecipeIngredientRole.OUTPUT, 148, 46).setOutputSlotBackground()
                         .addItemStack(ammoStack);
             }
         }

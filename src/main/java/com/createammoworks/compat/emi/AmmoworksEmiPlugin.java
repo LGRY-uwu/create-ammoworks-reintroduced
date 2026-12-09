@@ -29,13 +29,6 @@ public class AmmoworksEmiPlugin implements EmiPlugin {
     public void register(EmiRegistry registry) {
         registry.addCategory(AMMO_OVERVIEW_CATEGORY);
 
-        for (String machine : new String[]{"mechanical_saw", "mechanical_press", "spout", "deployer", "mechanical_mixer"}) {
-            ItemStack stack = AmmoProductionOverviewData.optionalItem("create", machine);
-            if (!stack.isEmpty()) {
-                registry.addWorkstation(AMMO_OVERVIEW_CATEGORY, EmiStack.of(stack));
-            }
-        }
-
         for (AmmoProductionOverviewData data : AmmoProductionOverviewData.ALL_AMMO) {
             registry.addRecipe(new AmmoOverviewEmiRecipe(data));
         }
@@ -50,7 +43,7 @@ public class AmmoworksEmiPlugin implements EmiPlugin {
                     AMMO_OVERVIEW_CATEGORY,
                     ResourceLocation.fromNamespaceAndPath(CreateAmmoworksMod.MOD_ID, "/ammo_overview/" + data.ammoId()),
                     176,
-                    86
+                    96
             );
             this.data = data;
             this.ammoStack = data.createAmmoStack();
@@ -89,35 +82,35 @@ public class AmmoworksEmiPlugin implements EmiPlugin {
 
             // Row 1: Casing (y=16)
             widgets.addText(Component.translatable("gui.create_ammoworks.ammo_overview.casing"), 4, 21, 0x555555, false);
-            widgets.addSlot(EmiIngredient.of(AmmoProductionOverviewData.TAG_BRASS_PLATES), 44, 16);
-            widgets.addText(Component.literal("→"), 64, 21, 0x666666, false);
-            widgets.addSlot(EmiStack.of(ModItems.BRASS_BLANK.get()), 74, 16);
+            widgets.addSlot(EmiIngredient.of(AmmoProductionOverviewData.TAG_BRASS_PLATES), 42, 16);
+            widgets.addText(Component.literal("→"), 61, 21, 0x666666, false);
+            widgets.addSlot(EmiStack.of(ModItems.BRASS_BLANK.get()), 70, 16);
             if (data.annealed()) {
-                widgets.addText(Component.literal("→"), 94, 21, 0x666666, false);
-                widgets.addSlot(EmiStack.of(ModItems.ANNEALED_BRASS_BLANK.get()), 104, 16)
+                widgets.addText(Component.literal("→"), 89, 21, 0x666666, false);
+                widgets.addSlot(EmiStack.of(ModItems.ANNEALED_BRASS_BLANK.get()), 98, 16)
                         .appendTooltip(Component.translatable("gui.create_ammoworks.ammo_overview.blasting"));
-                widgets.addText(Component.literal("→"), 124, 21, 0x666666, false);
-                widgets.addSlot(EmiStack.of(data.casing().get()), 134, 16)
+                widgets.addText(Component.literal("→"), 117, 21, 0x666666, false);
+                widgets.addSlot(EmiStack.of(data.casing().get()), 126, 16)
                         .appendTooltip(Component.translatable("gui.create_ammoworks.ammo_overview.yield", data.casingYield()));
             } else {
-                widgets.addText(Component.literal("→"), 94, 21, 0x666666, false);
-                widgets.addSlot(EmiStack.of(data.casing().get()), 104, 16)
+                widgets.addText(Component.literal("→"), 89, 21, 0x666666, false);
+                widgets.addSlot(EmiStack.of(data.casing().get()), 98, 16)
                         .appendTooltip(Component.translatable("gui.create_ammoworks.ammo_overview.yield", data.casingYield()));
             }
 
             // Row 2: Bullet (y=38)
             widgets.addText(Component.translatable("gui.create_ammoworks.ammo_overview.bullet"), 4, 43, 0x555555, false);
-            int bx = 44;
+            int bx = 42;
             for (Ingredient sub : data.bulletSubIngredients()) {
                 widgets.addSlot(EmiIngredient.of(sub), bx, 38);
                 bx += 20;
             }
-            widgets.addText(Component.literal("→"), bx + 2, 43, 0x666666, false);
-            widgets.addSlot(EmiStack.of(data.bullet().get()), bx + 12, 38);
+            widgets.addText(Component.literal("→"), bx + 1, 43, 0x666666, false);
+            widgets.addSlot(EmiStack.of(data.bullet().get()), bx + 10, 38);
 
             // Row 3: Propellant (y=60)
             widgets.addText(Component.translatable("gui.create_ammoworks.ammo_overview.propellant"), 4, 65, 0x555555, false);
-            int px = 44;
+            int px = 42;
             widgets.addSlot(EmiIngredient.of(AmmoProductionOverviewData.TAG_GUNPOWDERS), px, 60);
             px += 20;
             if (data.propellantTier() >= 2) {
@@ -128,10 +121,11 @@ public class AmmoworksEmiPlugin implements EmiPlugin {
                 widgets.addSlot(EmiStack.of(Items.BLAZE_POWDER), px, 60);
                 px += 20;
             }
-            widgets.addText(Component.literal("→"), px + 2, 65, 0x666666, false);
+            widgets.addText(Component.literal("→"), px + 1, 65, 0x666666, false);
+            int tankX = px + 10;
             widgets.addTank(
                     EmiStack.of(data.propellant().get(), data.propellantMb()),
-                    px + 12,
+                    tankX,
                     60,
                     18,
                     18,
@@ -139,14 +133,14 @@ public class AmmoworksEmiPlugin implements EmiPlugin {
             );
             widgets.addText(
                     Component.translatable("gui.create_ammoworks.ammo_overview.propellant_mb", data.propellantMb()),
-                    px + 34,
-                    65,
+                    tankX,
+                    81,
                     0x555555,
                     false
             );
 
             if (!ammoStack.isEmpty()) {
-                widgets.addSlot(EmiStack.of(ammoStack), 146, 54)
+                widgets.addSlot(EmiStack.of(ammoStack), 146, 42)
                         .large(true)
                         .recipeContext(this);
             }
