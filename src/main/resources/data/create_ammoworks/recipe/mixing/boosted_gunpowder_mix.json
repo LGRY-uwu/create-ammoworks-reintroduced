@@ -1,0 +1,20 @@
+{
+  "type": "create:mixing",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "minecraft:blaze_powder"
+    },
+    {
+      "type": "neoforge:single",
+      "amount": 1000,
+      "fluid": "create_ammoworks:refined_gunpowder_mix"
+    }
+  ],
+  "results": [
+    {
+      "amount": 1000,
+      "id": "create_ammoworks:boosted_gunpowder_mix"
+    }
+  ]
+}

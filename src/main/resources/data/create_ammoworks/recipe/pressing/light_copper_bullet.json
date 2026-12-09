@@ -1,0 +1,13 @@
+{
+  "type": "create:pressing",
+  "ingredients": [
+    {
+      "item": "create_ammoworks:unformed_copper_bullet"
+    }
+  ],
+  "results": [
+    {
+      "id": "create_ammoworks:light_copper_bullet"
+    }
+  ]
+}

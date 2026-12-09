@@ -1,0 +1,46 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "create_ammoworks:zinc_jacket"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "id": "create_ammoworks:heavy_bullet"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "create_ammoworks:incomplete_heavy_bullet"
+        },
+        {
+          "item": "create_ammoworks:iron_core"
+        }
+      ],
+      "results": [
+        {
+          "id": "create_ammoworks:incomplete_heavy_bullet"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "create_ammoworks:incomplete_heavy_bullet"
+        }
+      ],
+      "results": [
+        {
+          "id": "create_ammoworks:incomplete_heavy_bullet"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "create_ammoworks:incomplete_heavy_bullet"
+  }
+}

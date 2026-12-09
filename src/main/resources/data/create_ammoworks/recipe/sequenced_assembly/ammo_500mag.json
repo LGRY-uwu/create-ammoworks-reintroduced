@@ -1,0 +1,84 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "create_ammoworks:magnum_casing"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "id": "tacz:ammo",
+      "count": 1,
+      "components": {
+        "minecraft:custom_data": {
+          "AmmoId": "tacz:500mag"
+        },
+        "minecraft:max_stack_size": 42
+      }
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "create_ammoworks:incomplete_magnum_casing"
+        }
+      ],
+      "results": [
+        {
+          "id": "create_ammoworks:incomplete_magnum_casing"
+        }
+      ]
+    },
+    {
+      "type": "create:filling",
+      "ingredients": [
+        {
+          "item": "create_ammoworks:incomplete_magnum_casing"
+        },
+        {
+          "type": "neoforge:single",
+          "amount": 12,
+          "fluid": "create_ammoworks:boosted_gunpowder_mix"
+        }
+      ],
+      "results": [
+        {
+          "id": "create_ammoworks:incomplete_magnum_casing"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "create_ammoworks:incomplete_magnum_casing"
+        },
+        {
+          "item": "create_ammoworks:precision_heavy_bullet"
+        }
+      ],
+      "results": [
+        {
+          "id": "create_ammoworks:incomplete_magnum_casing"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "create_ammoworks:incomplete_magnum_casing"
+        }
+      ],
+      "results": [
+        {
+          "id": "create_ammoworks:incomplete_magnum_casing"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "create_ammoworks:incomplete_magnum_casing"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "parent": "create_ammoworks:root",
+  "display": {
+    "icon": {
+      "id": "create_ammoworks:fmj_bullet"
+    },
+    "title": {
+      "translate": "advancement.create_ammoworks.first_bullet.title"
+    },
+    "description": {
+      "translate": "advancement.create_ammoworks.first_bullet.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "has_bullet": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "create_ammoworks:light_copper_bullet",
+              "create_ammoworks:fmj_bullet",
+              "create_ammoworks:heavy_bullet",
+              "create_ammoworks:ap_bullet",
+              "create_ammoworks:precision_heavy_bullet",
+              "create_ammoworks:shotgun_pellet_cluster"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

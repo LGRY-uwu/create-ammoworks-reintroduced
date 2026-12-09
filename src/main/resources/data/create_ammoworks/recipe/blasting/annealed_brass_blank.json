@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 100,
+  "experience": 0.1,
+  "ingredient": {
+    "item": "create_ammoworks:brass_blank"
+  },
+  "result": {
+    "count": 1,
+    "id": "create_ammoworks:annealed_brass_blank"
+  }
+}

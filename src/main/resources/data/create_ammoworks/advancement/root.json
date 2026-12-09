@@ -1,0 +1,29 @@
+{
+  "display": {
+    "icon": {
+      "id": "create_ammoworks:brass_blank"
+    },
+    "title": {
+      "translate": "advancement.create_ammoworks.root.title"
+    },
+    "description": {
+      "translate": "advancement.create_ammoworks.root.description"
+    },
+    "background": "minecraft:textures/gui/advancements/backgrounds/stone.png",
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "has_brass_blank": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "create_ammoworks:brass_blank"
+          }
+        ]
+      }
+    }
+  }
+}

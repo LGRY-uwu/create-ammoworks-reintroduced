@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "package": "com.createammoworks.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "minVersion": "0.8.5",
+  "client": [
+    "client.FontTextureMixin",
+    "client.NativeImageMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

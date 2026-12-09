@@ -1,0 +1,15 @@
+{
+  "type": "create:cutting",
+  "ingredients": [
+    {
+      "tag": "c:plates/zinc"
+    }
+  ],
+  "processing_time": 100,
+  "results": [
+    {
+      "count": 24,
+      "id": "create_ammoworks:zinc_jacket"
+    }
+  ]
+}

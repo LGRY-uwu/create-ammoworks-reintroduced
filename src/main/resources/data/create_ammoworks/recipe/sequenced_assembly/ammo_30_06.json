@@ -1,0 +1,84 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "create_ammoworks:battle_rifle_casing"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "id": "tacz:ammo",
+      "count": 1,
+      "components": {
+        "minecraft:custom_data": {
+          "AmmoId": "tacz:30_06"
+        },
+        "minecraft:max_stack_size": 36
+      }
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "create_ammoworks:incomplete_battle_rifle_casing"
+        }
+      ],
+      "results": [
+        {
+          "id": "create_ammoworks:incomplete_battle_rifle_casing"
+        }
+      ]
+    },
+    {
+      "type": "create:filling",
+      "ingredients": [
+        {
+          "item": "create_ammoworks:incomplete_battle_rifle_casing"
+        },
+        {
+          "type": "neoforge:single",
+          "amount": 8,
+          "fluid": "create_ammoworks:refined_gunpowder_mix"
+        }
+      ],
+      "results": [
+        {
+          "id": "create_ammoworks:incomplete_battle_rifle_casing"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "create_ammoworks:incomplete_battle_rifle_casing"
+        },
+        {
+          "item": "create_ammoworks:ap_bullet"
+        }
+      ],
+      "results": [
+        {
+          "id": "create_ammoworks:incomplete_battle_rifle_casing"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "create_ammoworks:incomplete_battle_rifle_casing"
+        }
+      ],
+      "results": [
+        {
+          "id": "create_ammoworks:incomplete_battle_rifle_casing"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "create_ammoworks:incomplete_battle_rifle_casing"
+  }
+}

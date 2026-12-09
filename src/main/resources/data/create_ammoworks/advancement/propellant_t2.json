@@ -1,0 +1,29 @@
+{
+  "parent": "create_ammoworks:propellant_t1",
+  "display": {
+    "icon": {
+      "id": "create_ammoworks:refined_gunpowder_mix_bucket"
+    },
+    "title": {
+      "translate": "advancement.create_ammoworks.propellant_t2.title"
+    },
+    "description": {
+      "translate": "advancement.create_ammoworks.propellant_t2.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "has_t2_bucket": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "create_ammoworks:refined_gunpowder_mix_bucket"
+          }
+        ]
+      }
+    }
+  }
+}

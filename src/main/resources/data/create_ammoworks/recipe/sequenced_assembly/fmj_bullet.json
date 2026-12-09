@@ -1,0 +1,46 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "create_ammoworks:unformed_copper_bullet"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "id": "create_ammoworks:fmj_bullet"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "create_ammoworks:incomplete_fmj_bullet"
+        },
+        {
+          "item": "create_ammoworks:zinc_core"
+        }
+      ],
+      "results": [
+        {
+          "id": "create_ammoworks:incomplete_fmj_bullet"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "create_ammoworks:incomplete_fmj_bullet"
+        }
+      ],
+      "results": [
+        {
+          "id": "create_ammoworks:incomplete_fmj_bullet"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "create_ammoworks:incomplete_fmj_bullet"
+  }
+}

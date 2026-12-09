@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "create_ammoworks:item/boosted_gunpowder_mix_bucket"
+  }
+}

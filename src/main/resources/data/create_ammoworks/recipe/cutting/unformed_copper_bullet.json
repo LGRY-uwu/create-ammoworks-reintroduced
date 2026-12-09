@@ -1,0 +1,15 @@
+{
+  "type": "create:cutting",
+  "ingredients": [
+    {
+      "tag": "c:plates/copper"
+    }
+  ],
+  "processing_time": 100,
+  "results": [
+    {
+      "count": 32,
+      "id": "create_ammoworks:unformed_copper_bullet"
+    }
+  ]
+}

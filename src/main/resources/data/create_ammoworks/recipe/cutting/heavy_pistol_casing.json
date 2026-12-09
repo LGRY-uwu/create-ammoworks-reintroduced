@@ -1,0 +1,15 @@
+{
+  "type": "create:cutting",
+  "ingredients": [
+    {
+      "item": "create_ammoworks:brass_blank"
+    }
+  ],
+  "processing_time": 100,
+  "results": [
+    {
+      "count": 16,
+      "id": "create_ammoworks:heavy_pistol_casing"
+    }
+  ]
+}

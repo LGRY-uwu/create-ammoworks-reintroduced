@@ -1,0 +1,29 @@
+{
+  "parent": "create_ammoworks:annealing",
+  "display": {
+    "icon": {
+      "id": "create_ammoworks:antimateriel_casing"
+    },
+    "title": {
+      "translate": "advancement.create_ammoworks.antimateriel_ammo.title"
+    },
+    "description": {
+      "translate": "advancement.create_ammoworks.antimateriel_ammo.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "has_antimateriel_casing": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "create_ammoworks:antimateriel_casing"
+          }
+        ]
+      }
+    }
+  }
+}

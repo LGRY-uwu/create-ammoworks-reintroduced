@@ -1,0 +1,29 @@
+{
+  "parent": "create_ammoworks:root",
+  "display": {
+    "icon": {
+      "id": "create_ammoworks:annealed_brass_blank"
+    },
+    "title": {
+      "translate": "advancement.create_ammoworks.annealing.title"
+    },
+    "description": {
+      "translate": "advancement.create_ammoworks.annealing.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "has_annealed_blank": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "create_ammoworks:annealed_brass_blank"
+          }
+        ]
+      }
+    }
+  }
+}

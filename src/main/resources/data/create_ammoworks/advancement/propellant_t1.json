@@ -1,0 +1,29 @@
+{
+  "parent": "create_ammoworks:root",
+  "display": {
+    "icon": {
+      "id": "create_ammoworks:standard_gunpowder_mix_bucket"
+    },
+    "title": {
+      "translate": "advancement.create_ammoworks.propellant_t1.title"
+    },
+    "description": {
+      "translate": "advancement.create_ammoworks.propellant_t1.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "has_t1_bucket": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "create_ammoworks:standard_gunpowder_mix_bucket"
+          }
+        ]
+      }
+    }
+  }
+}

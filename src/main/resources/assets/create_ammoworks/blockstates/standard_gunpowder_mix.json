@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "create_ammoworks:block/standard_gunpowder_mix"
+    }
+  }
+}
