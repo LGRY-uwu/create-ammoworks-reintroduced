@@ -21,6 +21,3 @@ A Minecraft **1.21.1 (NeoForge)** integration addon between **Create (6.0+)** an
 
 ## License
 Licensed under the **GNU General Public License v3.0 (GPL-3.0)** — see [LICENSE](LICENSE).
-
-## Reference
-- [TACZ_AMMO_RECIPES.md](TACZ_AMMO_RECIPES.md) — Default TaCZ ammo recipe & per-round material cost breakdown.
